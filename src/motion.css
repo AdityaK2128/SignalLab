@@ -1,0 +1,395 @@
+/* =========================================================================
+   motion.css — site-wide animation layer for SignalLab.
+   Everything here is additive and degrades gracefully:
+     • Hidden/reveal states ONLY apply under html.motion-on (set by JS).
+     • The whole file is neutralised under prefers-reduced-motion.
+   ========================================================================= */
+
+/* ---------- 1. Scroll reveal ---------- */
+.motion-on .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease),
+    filter 0.6s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.motion-on .reveal.in-view {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* screens get a slightly punchier scale-in */
+.motion-on .screen.reveal {
+  transform: translateY(22px) scale(0.985);
+}
+.motion-on .screen.reveal.in-view {
+  transform: none;
+}
+
+/* Hover-lift cards reveal via ANIMATION (not transition) so their snappy
+   :hover transform/transition is never overridden by the 0.6s reveal. */
+.motion-on .lesson-card.reveal,
+.motion-on .feature.reveal,
+.motion-on .lesson-nav-card.reveal {
+  opacity: 0;
+  transform: none;
+  filter: none;
+  transition: all 0.16s var(--ease); /* keep the original hover transition */
+}
+.motion-on .lesson-card.reveal.in-view,
+.motion-on .feature.reveal.in-view,
+.motion-on .lesson-nav-card.reveal.in-view {
+  opacity: 1;
+  animation: card-reveal 0.55s var(--ease) both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- 2. Page-load orchestration (hero) ---------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scope-power {
+  0% {
+    opacity: 0;
+    clip-path: inset(48% 0 48% 0);
+  }
+  60% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.motion-on .hero-canvas {
+  animation: scope-power 1.5s var(--ease) both;
+}
+.motion-on .hero-inner > * {
+  animation: rise-in 0.7s var(--ease) both;
+}
+.motion-on .hero-inner > .eyebrow {
+  animation-delay: 0.05s;
+}
+.motion-on .hero-inner > .hero-title {
+  animation-delay: 0.16s;
+}
+.motion-on .hero-inner > .hero-lede {
+  animation-delay: 0.32s;
+}
+.motion-on .hero-inner > .hero-cta {
+  animation-delay: 0.46s;
+}
+.motion-on .hero-inner > .hero-stats {
+  animation-delay: 0.6s;
+}
+
+/* gradient text gets a slow living shimmer */
+.grad {
+  background-size: 220% 100%;
+  animation: grad-pan 9s ease-in-out infinite;
+}
+@keyframes grad-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* lesson header cascade */
+.motion-on .lesson-top,
+.motion-on .lesson-header > * {
+  animation: rise-in 0.6s var(--ease) both;
+}
+.motion-on .lesson-top {
+  animation-delay: 0.02s;
+}
+.motion-on .lesson-index {
+  animation-delay: 0.1s;
+}
+.motion-on .lesson-title {
+  animation-delay: 0.18s;
+}
+.motion-on .lesson-blurb {
+  animation-delay: 0.3s;
+}
+
+/* ---------- 3. Instrument screens: power-on sweep + CRT scanlines ---------- */
+.screen {
+  position: relative;
+}
+/* a one-time horizontal "beam" sweep when a screen first appears */
+.motion-on .screen.reveal.in-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(240, 168, 48, 0) 38%,
+    rgba(240, 168, 48, 0.18) 50%,
+    rgba(122, 220, 214, 0) 62%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  animation: beam-sweep 0.9s var(--ease) 0.15s both;
+}
+@keyframes beam-sweep {
+  from {
+    background-position: 180% 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    background-position: -80% 0;
+    opacity: 0;
+  }
+}
+
+/* faint moving scanline band over the phosphor — very subtle, always on */
+.screen-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+.screen-scan::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 28%;
+  top: -28%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(122, 220, 214, 0.05) 50%,
+    transparent
+  );
+  animation: scan-roll 7s linear infinite;
+}
+@keyframes scan-roll {
+  to {
+    transform: translateY(460%);
+  }
+}
+
+/* the live status dot already blinks; give its glow a soft pulse ring */
+.screen-live {
+  position: relative;
+}
+.screen-live::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--coral);
+  opacity: 0;
+  animation: ping 1.6s var(--ease) infinite;
+}
+@keyframes ping {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- 4. Reading-progress bar (lessons) ---------- */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--amber), var(--teal));
+  box-shadow: 0 0 12px rgba(240, 168, 48, 0.5);
+  z-index: 60;
+  transition: transform 0.1s linear;
+}
+@media (max-width: 920px) {
+  .read-progress {
+    top: 53px; /* sit under the mobile bar */
+  }
+}
+
+/* ---------- 5. Hover micro-interactions ---------- */
+.cta-primary,
+.cta-secondary,
+.ctl-btn,
+.lesson-nav-card,
+.seg,
+.nav-item,
+.stage-tab,
+.band-chip {
+  will-change: transform;
+}
+.cta-primary::after {
+  /* sheen swipe on the primary button */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  background-position: 180% 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cta-primary {
+  position: relative;
+  overflow: hidden;
+}
+.cta-primary:hover::after {
+  opacity: 1;
+  animation: sheen 0.7s var(--ease);
+}
+@keyframes sheen {
+  to {
+    background-position: -80% 0;
+  }
+}
+
+/* nav items get a tiny slide on hover */
+.nav-item {
+  transition: background 0.13s var(--ease), color 0.13s var(--ease),
+    transform 0.13s var(--ease);
+}
+.nav-item:hover {
+  transform: translateX(3px);
+}
+
+/* sidebar group dots gently breathe */
+.nav-group-dot {
+  animation: dot-breathe 3.5s ease-in-out infinite;
+}
+@keyframes dot-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 5px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 11px currentColor;
+  }
+}
+
+/* brand mark trace gently pulses */
+.brandmark path {
+  animation: trace-glow 4s ease-in-out infinite;
+}
+@keyframes trace-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 1px rgba(240, 168, 48, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 4px rgba(240, 168, 48, 0.7));
+  }
+}
+
+/* loading trace dot already pulses; make the text shimmer too */
+.loading-trace span {
+  animation: fade-in 0.4s var(--ease) both, dim-pulse 1.4s ease-in-out infinite;
+}
+@keyframes dim-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* count-up numbers (stats) start hidden then fade as JS sets them */
+.stat-n.counting {
+  color: var(--amber);
+}
+
+/* ---------- 6. Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .motion-on .reveal,
+  .motion-on .reveal.in-view,
+  .motion-on .screen.reveal,
+  .motion-on .hero-canvas,
+  .motion-on .hero-inner > *,
+  .motion-on .lesson-header > *,
+  .motion-on .lesson-top {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    clip-path: none !important;
+  }
+  .grad,
+  .nav-group-dot,
+  .brandmark path,
+  .screen-scan::before,
+  .screen-live::after,
+  .screen.reveal.in-view::after {
+    animation: none !important;
+  }
+  .screen-scan {
+    display: none;
+  }
+  .read-progress {
+    transition: none;
+  }
+}

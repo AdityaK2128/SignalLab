@@ -1,0 +1,29 @@
+{
+  "name": "signallab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SignalLab — an interactive, first-principles playground for signals, DSP, SDR and antennas.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "tsx test/verify.mjs && tsx test/physics.mjs && tsx test/filters.mjs && tsx test/iqfile.mjs && tsx test/fourier.mjs && tsx test/antenna.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "katex": "^0.16.11",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.6"
+  }
+}

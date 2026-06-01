@@ -1,0 +1,92 @@
+.lesson {
+  padding: 36px 0 90px;
+}
+.lesson-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+.crumb {
+  color: var(--muted);
+}
+.crumb-sep {
+  color: var(--faint);
+}
+
+.lesson-header {
+  max-width: 70ch;
+  margin-bottom: 40px;
+}
+.lesson-index {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.lesson-title {
+  font-size: clamp(30px, 4.5vw, 44px);
+  margin: 10px 0 16px;
+  line-height: 1.05;
+}
+.lesson-blurb {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.lesson-body {
+  max-width: 860px;
+}
+/* let figures/sims feel a touch wider than the prose column */
+.lesson-body .split,
+.lesson-body .figure-full {
+  max-width: none;
+}
+
+/* ---------------- prev / next ---------------- */
+.lesson-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.lesson-nav-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: all 0.16s var(--ease);
+}
+.lesson-nav-card:hover {
+  text-decoration: none;
+  border-color: #36425e;
+  transform: translateY(-2px);
+}
+.lesson-nav-card.next {
+  text-align: right;
+}
+.lesson-nav-dir {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--amber);
+}
+.lesson-nav-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .lesson-nav {
+    grid-template-columns: 1fr;
+  }
+}

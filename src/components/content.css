@@ -1,0 +1,161 @@
+/* ---------- Lesson prose ---------- */
+.lesson-section {
+  margin: 0 0 44px;
+}
+.lesson-h2 {
+  font-size: 24px;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.lesson-h2-n {
+  font-size: 14px;
+  color: var(--amber);
+  font-weight: 500;
+}
+.lesson-section p,
+.lesson-section li {
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.lesson-section strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.lesson-section ul,
+.lesson-section ol {
+  padding-left: 1.2em;
+  margin: 0 0 1em;
+}
+.lesson-section li {
+  margin-bottom: 0.4em;
+}
+.lesson-section li::marker {
+  color: var(--amber);
+}
+
+/* ---------- Callout ---------- */
+.callout {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  padding: 14px 18px;
+  margin: 22px 0;
+  background: var(--panel);
+}
+.callout-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+}
+.callout-icon {
+  font-size: 14px;
+}
+.callout-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.callout-body {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.callout-body p:last-child {
+  margin-bottom: 0;
+}
+.callout-intuition {
+  border-left-color: var(--amber);
+  background: linear-gradient(90deg, rgba(240, 168, 48, 0.07), transparent 60%);
+}
+.callout-intuition .callout-icon,
+.callout-intuition .callout-title {
+  color: var(--amber);
+}
+.callout-key {
+  border-left-color: var(--teal);
+  background: linear-gradient(90deg, rgba(70, 198, 192, 0.07), transparent 60%);
+}
+.callout-key .callout-icon,
+.callout-key .callout-title {
+  color: var(--teal);
+}
+.callout-warning {
+  border-left-color: var(--coral);
+  background: linear-gradient(90deg, rgba(232, 99, 124, 0.07), transparent 60%);
+}
+.callout-warning .callout-icon,
+.callout-warning .callout-title {
+  color: var(--coral);
+}
+.callout-note {
+  border-left-color: var(--muted);
+}
+.callout-note .callout-icon,
+.callout-note .callout-title {
+  color: var(--ink-2);
+}
+
+/* ---------- Split layout ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+  margin: 22px 0;
+}
+.split.reverse > :first-child {
+  order: 2;
+}
+@media (max-width: 1100px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .split.reverse > :first-child {
+    order: 0;
+  }
+}
+
+/* ---------- Figure ---------- */
+.figure {
+  margin: 0;
+}
+.figure-body {
+  border-radius: var(--radius);
+}
+.figure-cap {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.55;
+  font-family: var(--font-mono);
+}
+
+/* ---------- Try this ---------- */
+.try-this {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: rgba(70, 198, 192, 0.06);
+  border: 1px dashed rgba(70, 198, 192, 0.4);
+  margin: 20px 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.try-this-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 600;
+  padding-top: 2px;
+}

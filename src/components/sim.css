@@ -1,0 +1,217 @@
+/* Shared layout helpers used inside lesson simulations */
+
+.sim {
+  margin: 24px 0;
+}
+
+/* screen on top, controls below */
+.sim-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* screen beside a control column */
+.sim-cols {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 16px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .sim-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.readout-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* a small inline pill showing a derived number */
+.chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: #0c111c;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 10px;
+  color: var(--ink-2);
+}
+.chip b {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+/* stage tabs (SDR pipeline) */
+.stage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stage-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: #0c111c;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 11px;
+  cursor: pointer;
+  transition: all 0.14s var(--ease);
+}
+.stage-tab:hover {
+  color: var(--ink);
+  border-color: #36425e;
+}
+.stage-tab.active {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: rgba(240, 168, 48, 0.08);
+}
+.stage-tab-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--panel-raised);
+  font-size: 10px;
+  color: var(--ink-2);
+}
+.stage-tab.active .stage-tab-n {
+  background: var(--amber);
+  color: #0c111c;
+}
+
+/* band picker chips (wavelength lesson) */
+.band-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.band-chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-2);
+  background: #0c111c;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: all 0.14s var(--ease);
+  text-align: left;
+  line-height: 1.3;
+}
+.band-chip:hover {
+  border-color: #36425e;
+  color: var(--ink);
+}
+.band-chip.active {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: rgba(70, 198, 192, 0.08);
+}
+.band-chip small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* IQ explorer dropzone */
+.dropzone {
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  background: rgba(70, 198, 192, 0.03);
+  padding: 18px;
+  margin: 18px 0;
+  transition: all 0.16s var(--ease);
+}
+.dropzone.over {
+  border-color: var(--teal);
+  background: rgba(70, 198, 192, 0.1);
+  transform: scale(1.005);
+}
+.dropzone-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.dropzone-icon {
+  font-size: 28px;
+  color: var(--teal);
+  flex: none;
+}
+.dropzone-inner strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+.dropzone-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.dropzone-browse {
+  color: var(--teal);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.dropzone-browse:hover {
+  color: var(--teal-soft);
+}
+.dropzone-err {
+  color: var(--coral);
+  font-size: 13.5px;
+  font-family: var(--font-mono);
+  margin: -6px 0 12px;
+}
